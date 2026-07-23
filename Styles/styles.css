@@ -356,7 +356,11 @@ body.light .extension-buttons button:hover {
         flex-direction: column;
         gap: 20px;
         text-align: center;
-        align-items: stretch;
+        
+    }
+
+    .search-input {
+        align-self: center;
     }
 
     .nav-primary-list {
