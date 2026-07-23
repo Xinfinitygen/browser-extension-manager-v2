@@ -63,6 +63,20 @@ body.light .nav-primary h1 {
     color: #0c143e;
 }
 
+body.light .search-input {
+
+    background: #ffffff;
+
+    color: #091540;
+
+    border: 1px solid #d6e2f5;
+}
+
+body.light .search-input::placeholder {
+
+    color: #666;
+}
+
 body.light .nav-primary li {
     background: #fbfdff;
     color: #0c143e;
@@ -134,6 +148,22 @@ body.light .extension-buttons button:hover {
     gap: 10px;
 }
 
+/* search input */
+.search-input {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #555;
+    background: #1f2535;
+    color: #cccfd3;
+    outline: none;
+    font-size: 15px;
+    transition: .3s;
+}
+.search-input::placeholder {
+    color: #888;;
+}
 /* Filter buttons */
 .nav-primary-list li {
     padding: 10px 18px;
@@ -326,6 +356,7 @@ body.light .extension-buttons button:hover {
         flex-direction: column;
         gap: 20px;
         text-align: center;
+        align-items: stretch;
     }
 
     .nav-primary-list {
