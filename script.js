@@ -1,16 +1,12 @@
 // ======================================================
 // Browser Extension Manager
 // Handles theme switching, extension filtering,
-// status persistence, and extension removal.
+// status persistence, search, and extension removal.
 // ======================================================
-
 
 // ======================================================
 // DOM ELEMENTS
-// Cache frequently used elements for better readability
-// and to avoid querying the DOM repeatedly.
 // ======================================================
-
 const extensionCards = document.querySelectorAll(".extension");
 
 const themeToggle = document.querySelector(".nav-utility-toggle-container");
@@ -23,22 +19,18 @@ const inactiveButton = document.querySelector(".inactive-btn");
 const extensionToggles = document.querySelectorAll(".switch input");
 const removeButtons = document.querySelectorAll(".remove-btn");
 
-const body = document.body;
+const searchInput = document.querySelector(".search-input");
 
+const body = document.body;
 
 // ======================================================
 // THEME MANAGEMENT
-// Restores the user's preferred theme and allows
-// switching between light and dark mode.
 // ======================================================
-
-// Retrieve the previously selected theme from localStorage
 let isDarkMode = localStorage.getItem("theme") === "dark";
 
-// Apply the saved theme immediately when the page loads
+// Apply saved theme
 body.classList.toggle("light", !isDarkMode);
 
-// Update the theme toggle icon to match the current theme
 if (isDarkMode) {
     themeIcon.src = "./Assets/images/icon-sun.svg";
     themeIcon.alt = "Switch to light mode";
@@ -47,9 +39,8 @@ if (isDarkMode) {
     themeIcon.alt = "Switch to dark mode";
 }
 
-// Toggle between light and dark mode
+// Toggle theme
 themeToggle.addEventListener("click", () => {
-
     isDarkMode = !isDarkMode;
 
     body.classList.toggle("light", !isDarkMode);
@@ -62,147 +53,154 @@ themeToggle.addEventListener("click", () => {
         themeIcon.alt = "Switch to dark mode";
     }
 
-    // Persist the user's preferred theme across browser sessions
     localStorage.setItem("theme", isDarkMode ? "dark" : "light");
 });
 
+// ======================================================
+// SEARCH & FILTER STATE
+// ======================================================
+let currentFilter = "all";
 
 // ======================================================
-// EXTENSION FILTERING
-// Controls which extension cards are displayed based
-// on the selected filter.
+// MAIN DISPLAY FUNCTION
+// One function controls what is visible on the page.
 // ======================================================
+function updateDisplayedCards() {
 
-// Display every extension
+    const searchValue = searchInput.value.toLowerCase().trim();
+
+    extensionCards.forEach((card) => {
+
+        const extensionTitle = card
+            .querySelector(".extension-text-group h3")
+            .textContent
+            .toLowerCase();
+
+        const extensionDescription = card
+            .querySelector(".extension-text-group p")
+            .textContent
+            .toLowerCase();
+
+        // Search check
+        const matchesSearch =
+            extensionTitle.includes(searchValue) ||
+            extensionDescription.includes(searchValue);
+
+        // Filter check
+        let matchesFilter = false;
+
+        if (currentFilter === "all") {
+            matchesFilter = true;
+        }
+
+        if (currentFilter === "active") {
+            matchesFilter = card.dataset.status === "active";
+        }
+
+        if (currentFilter === "inactive") {
+            matchesFilter = card.dataset.status === "inactive";
+        }
+
+        // Show card only if it matches BOTH search and filter
+        if (matchesSearch && matchesFilter) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+// ======================================================
+// SEARCH INPUT
+// ======================================================
+searchInput.addEventListener("input", () => {
+    updateDisplayedCards();
+});
+
+// ======================================================
+// FILTER BUTTONS
+// ======================================================
 allButton.addEventListener("click", () => {
+    currentFilter = "all";
 
     activeButton.classList.remove("active-filter");
     inactiveButton.classList.remove("active-filter");
     allButton.classList.add("active-filter");
 
-    extensionCards.forEach((card) => {
-        card.style.display = "block";
-    });
-
+    updateDisplayedCards();
 });
 
-// Display only active extensions
 activeButton.addEventListener("click", () => {
+    currentFilter = "active";
 
     allButton.classList.remove("active-filter");
     inactiveButton.classList.remove("active-filter");
     activeButton.classList.add("active-filter");
 
-    extensionCards.forEach((card) => {
-
-        if (card.dataset.status === "active") {
-            card.style.display = "block";
-        } else {
-            card.style.display = "none";
-        }
-
-    });
-
+    updateDisplayedCards();
 });
 
-// Display only inactive extensions
 inactiveButton.addEventListener("click", () => {
+    currentFilter = "inactive";
 
     activeButton.classList.remove("active-filter");
     allButton.classList.remove("active-filter");
     inactiveButton.classList.add("active-filter");
 
-    extensionCards.forEach((card) => {
-
-        if (card.dataset.status === "inactive") {
-            card.style.display = "block";
-        } else {
-            card.style.display = "none";
-        }
-
-    });
-
+    updateDisplayedCards();
 });
 
-
 // ======================================================
-// EXTENSION STATUS
-// Updates each extension's active/inactive state and
-// stores the status in localStorage.
+// EXTENSION STATUS TOGGLES
 // ======================================================
-
 extensionToggles.forEach((toggle) => {
-
     toggle.addEventListener("change", () => {
 
         const extensionCard = toggle.closest(".extension");
 
-        // Update the card's status based on the toggle state
+        // Update card status
         if (toggle.checked) {
             extensionCard.dataset.status = "active";
         } else {
             extensionCard.dataset.status = "inactive";
         }
 
-        // Save the current status using the extension's unique ID
+        // Save status to localStorage
         const extensionId = extensionCard.dataset.id;
-
         localStorage.setItem(extensionId, extensionCard.dataset.status);
 
-        // Refresh the currently selected filter so the UI
-        // immediately reflects the new status.
-        if (activeButton.classList.contains("active-filter")) {
-            activeButton.click();
-        } else if (inactiveButton.classList.contains("active-filter")) {
-            inactiveButton.click();
-        } else {
-            allButton.click();
-        }
-
+        // Refresh display
+        updateDisplayedCards();
     });
-
 });
-
 
 // ======================================================
 // RESTORE SAVED EXTENSION STATES
-// Reapply each extension's saved status whenever
-// the page reloads.
 // ======================================================
-
 extensionCards.forEach((card) => {
-
     const extensionId = card.dataset.id;
-
     const savedStatus = localStorage.getItem(extensionId);
 
     if (savedStatus !== null) {
-
         card.dataset.status = savedStatus;
 
         const toggle = card.querySelector(".switch-input");
-
         toggle.checked = savedStatus === "active";
-
     }
-
 });
-
 
 // ======================================================
 // REMOVE EXTENSIONS
-// Removes an extension card from the page.
-// (Version 1 behaviour only - removal is not persisted.)
+// Version 1 behavior: remove from the page only.
 // ======================================================
-
 removeButtons.forEach((button) => {
-
     button.addEventListener("click", () => {
-
         const extensionCard = button.closest(".extension");
-
         extensionCard.remove();
-
     });
-
 });
+
+// ======================================================
+// INITIAL PAGE RENDER
+// ======================================================
+updateDisplayedCards();
