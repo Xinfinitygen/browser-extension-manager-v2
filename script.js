@@ -1,206 +1,407 @@
 // ======================================================
-// Browser Extension Manager
-// Handles theme switching, extension filtering,
-// status persistence, search, and extension removal.
+// Browser Extension Manager V2
+// Theme • Search • Filter • Remove • Restore • Drawer
 // ======================================================
 
 // ======================================================
 // DOM ELEMENTS
 // ======================================================
+
+const body = document.body;
+
 const extensionCards = document.querySelectorAll(".extension");
 
-const themeToggle = document.querySelector(".nav-utility-toggle-container");
-const themeIcon = document.querySelector(".nav-utility-toggle-container img");
+const heroContainer = document.querySelector(".hero-container");
+
+const removedContainer = document.querySelector(".removed-container");
+
+const searchInput = document.querySelector(".search-input");
 
 const allButton = document.querySelector(".all-btn");
 const activeButton = document.querySelector(".active-btn");
 const inactiveButton = document.querySelector(".inactive-btn");
 
-const extensionToggles = document.querySelectorAll(".switch input");
+const themeToggle = document.querySelector(".nav-utility-toggle-container");
+const themeIcon = document.querySelector(".nav-utility-toggle-container img");
+
+const extensionToggles = document.querySelectorAll(".switch-input");
+
 const removeButtons = document.querySelectorAll(".remove-btn");
 
-const searchInput = document.querySelector(".search-input");
-
-const body = document.body;
+// Drawer
+const drawer = document.querySelector(".removed-drawer");
+const overlay = document.querySelector(".drawer-overlay");
+const drawerButton = document.querySelector(".removed-btn");
+const closeDrawer = document.querySelector(".close-drawer");
+const removedCount = document.querySelector(".removed-count");
 
 // ======================================================
-// THEME MANAGEMENT
+// LOCAL STORAGE HELPERS
 // ======================================================
-let isDarkMode = localStorage.getItem("theme") === "dark";
 
-// Apply saved theme
-body.classList.toggle("light", !isDarkMode);
+function getRemovedExtensions() {
 
-if (isDarkMode) {
-    themeIcon.src = "./Assets/images/icon-sun.svg";
-    themeIcon.alt = "Switch to light mode";
-} else {
-    themeIcon.src = "./Assets/images/icon-moon.svg";
-    themeIcon.alt = "Switch to dark mode";
+    return JSON.parse(
+        localStorage.getItem("removedExtensions")
+    ) || [];
+
 }
 
-// Toggle theme
+function saveRemovedExtensions(list) {
+
+    localStorage.setItem(
+        "removedExtensions",
+        JSON.stringify(list)
+    );
+
+}
+
+// ======================================================
+// THEME
+// ======================================================
+
+let isDarkMode =
+    localStorage.getItem("theme") === "dark";
+
+body.classList.toggle("light", !isDarkMode);
+
+updateThemeIcon();
+
+function updateThemeIcon() {
+
+    if (isDarkMode) {
+
+        themeIcon.src =
+            "./Assets/images/icon-sun.svg";
+
+        themeIcon.alt =
+            "Switch to light mode";
+
+    }
+
+    else {
+
+        themeIcon.src =
+            "./Assets/images/icon-moon.svg";
+
+        themeIcon.alt =
+            "Switch to dark mode";
+
+    }
+
+}
+
 themeToggle.addEventListener("click", () => {
+
     isDarkMode = !isDarkMode;
 
     body.classList.toggle("light", !isDarkMode);
 
-    if (isDarkMode) {
-        themeIcon.src = "./Assets/images/icon-sun.svg";
-        themeIcon.alt = "Switch to light mode";
-    } else {
-        themeIcon.src = "./Assets/images/icon-moon.svg";
-        themeIcon.alt = "Switch to dark mode";
-    }
+    localStorage.setItem(
+        "theme",
+        isDarkMode ? "dark" : "light"
+    );
 
-    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+    updateThemeIcon();
+
 });
 
 // ======================================================
-// SEARCH & FILTER STATE
+// FILTER STATE
 // ======================================================
+
 let currentFilter = "all";
 
 // ======================================================
-// MAIN DISPLAY FUNCTION
-// One function controls what is visible on the page.
+// RESTORE ACTIVE / INACTIVE STATES
 // ======================================================
-function updateDisplayedCards() {
 
-    const searchValue = searchInput.value.toLowerCase().trim();
+extensionCards.forEach((card) => {
 
-    extensionCards.forEach((card) => {
+    const id = card.dataset.id;
 
-        const extensionTitle = card
-            .querySelector(".extension-text-group h3")
-            .textContent
-            .toLowerCase();
+    const savedStatus =
+        localStorage.getItem(id);
 
-        const extensionDescription = card
-            .querySelector(".extension-text-group p")
-            .textContent
-            .toLowerCase();
+    if (savedStatus !== null) {
 
-        // Search check
-        const matchesSearch =
-            extensionTitle.includes(searchValue) ||
-            extensionDescription.includes(searchValue);
+        card.dataset.status = savedStatus;
 
-        // Filter check
-        let matchesFilter = false;
+        card.querySelector(".switch-input").checked =
+            savedStatus === "active";
 
-        if (currentFilter === "all") {
-            matchesFilter = true;
-        }
+    }
 
-        if (currentFilter === "active") {
-            matchesFilter = card.dataset.status === "active";
-        }
+});
 
-        if (currentFilter === "inactive") {
-            matchesFilter = card.dataset.status === "inactive";
-        }
+// ======================================================
+// UPDATE REMOVED BADGE
+// ======================================================
 
-        // Show card only if it matches BOTH search and filter
-        if (matchesSearch && matchesFilter) {
-            card.style.display = "block";
-        } else {
-            card.style.display = "none";
-        }
-    });
+function updateRemovedBadge() {
+
+    const removed =
+        getRemovedExtensions();
+
+    removedCount.textContent =
+        removed.length;
+
 }
 
 // ======================================================
-// SEARCH INPUT
+// DISPLAY FUNCTION
 // ======================================================
+
+function updateDisplayedCards() {
+
+    const removed =
+        getRemovedExtensions();
+
+    const search =
+        searchInput.value
+        .toLowerCase()
+        .trim();
+
+    extensionCards.forEach((card) => {
+
+        const id =
+            card.dataset.id;
+
+        const title =
+            card.querySelector("h3")
+            .textContent
+            .toLowerCase();
+
+        const description =
+            card.querySelector("p")
+            .textContent
+            .toLowerCase();
+
+        const matchesSearch =
+            title.includes(search) ||
+            description.includes(search);
+
+        let matchesFilter = true;
+
+        if (currentFilter === "active") {
+
+            matchesFilter =
+                card.dataset.status === "active";
+
+        }
+
+        if (currentFilter === "inactive") {
+
+            matchesFilter =
+                card.dataset.status === "inactive";
+
+        }
+
+        const isRemoved =
+            removed.includes(id);
+
+        if (isRemoved) {
+
+            removedContainer.appendChild(card);
+
+            card.style.display = "block";
+
+            const button =
+                card.querySelector(".remove-btn");
+
+            button.textContent =
+                "Restore";
+
+            button.dataset.action =
+                "restore";
+
+        }
+
+        else {
+
+            heroContainer.appendChild(card);
+
+            const button =
+                card.querySelector(".remove-btn");
+
+            button.textContent =
+                "Remove";
+
+            button.dataset.action =
+                "remove";
+
+            card.style.display =
+                matchesSearch &&
+                matchesFilter
+                    ? "block"
+                    : "none";
+
+        }
+
+    });
+
+    updateRemovedBadge();
+
+}
+
+// ======================================================
+// SEARCH
+// ======================================================
+
 searchInput.addEventListener("input", () => {
+
     updateDisplayedCards();
+
 });
 
 // ======================================================
 // FILTER BUTTONS
 // ======================================================
+
 allButton.addEventListener("click", () => {
+
     currentFilter = "all";
 
+    allButton.classList.add("active-filter");
     activeButton.classList.remove("active-filter");
     inactiveButton.classList.remove("active-filter");
-    allButton.classList.add("active-filter");
 
     updateDisplayedCards();
+
 });
 
 activeButton.addEventListener("click", () => {
+
     currentFilter = "active";
 
+    activeButton.classList.add("active-filter");
     allButton.classList.remove("active-filter");
     inactiveButton.classList.remove("active-filter");
-    activeButton.classList.add("active-filter");
 
     updateDisplayedCards();
+
 });
 
 inactiveButton.addEventListener("click", () => {
+
     currentFilter = "inactive";
 
-    activeButton.classList.remove("active-filter");
-    allButton.classList.remove("active-filter");
     inactiveButton.classList.add("active-filter");
+    allButton.classList.remove("active-filter");
+    activeButton.classList.remove("active-filter");
 
     updateDisplayedCards();
+
 });
 
 // ======================================================
-// EXTENSION STATUS TOGGLES
+// STATUS TOGGLES
 // ======================================================
+
 extensionToggles.forEach((toggle) => {
+
     toggle.addEventListener("change", () => {
 
-        const extensionCard = toggle.closest(".extension");
+        const card = toggle.closest(".extension");
 
-        // Update card status
-        if (toggle.checked) {
-            extensionCard.dataset.status = "active";
-        } else {
-            extensionCard.dataset.status = "inactive";
+        card.dataset.status =
+            toggle.checked
+                ? "active"
+                : "inactive";
+
+        localStorage.setItem(
+            card.dataset.id,
+            card.dataset.status
+        );
+
+        updateDisplayedCards();
+
+    });
+
+});
+
+// ======================================================
+// REMOVE / RESTORE
+// ======================================================
+
+removeButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const card =
+            button.closest(".extension");
+
+        const id =
+            card.dataset.id;
+
+        let removed =
+            getRemovedExtensions();
+
+        if (button.dataset.action === "restore") {
+
+            removed =
+                removed.filter(item => item !== id);
+
+            saveRemovedExtensions(removed);
+
+            updateDisplayedCards();
+
+            return;
+
         }
 
-        // Save status to localStorage
-        const extensionId = extensionCard.dataset.id;
-        localStorage.setItem(extensionId, extensionCard.dataset.status);
+        if (!removed.includes(id)) {
 
-        // Refresh display
+            removed.push(id);
+
+            saveRemovedExtensions(removed);
+
+        }
+
         updateDisplayedCards();
+
     });
+
 });
 
 // ======================================================
-// RESTORE SAVED EXTENSION STATES
+// DRAWER
 // ======================================================
-extensionCards.forEach((card) => {
-    const extensionId = card.dataset.id;
-    const savedStatus = localStorage.getItem(extensionId);
 
-    if (savedStatus !== null) {
-        card.dataset.status = savedStatus;
+function openDrawer() {
 
-        const toggle = card.querySelector(".switch-input");
-        toggle.checked = savedStatus === "active";
+    drawer.classList.add("active");
+    overlay.classList.add("active");
+
+}
+
+function closeDrawerPanel() {
+
+    drawer.classList.remove("active");
+    overlay.classList.remove("active");
+
+}
+
+drawerButton.addEventListener("click", openDrawer);
+
+closeDrawer.addEventListener("click", closeDrawerPanel);
+
+overlay.addEventListener("click", closeDrawerPanel);
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        closeDrawerPanel();
+
     }
-});
 
-// ======================================================
-// REMOVE EXTENSIONS
-// Version 1 behavior: remove from the page only.
-// ======================================================
-removeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        const extensionCard = button.closest(".extension");
-        extensionCard.remove();
-    });
 });
 
 // ======================================================
 // INITIAL PAGE RENDER
 // ======================================================
+
+allButton.classList.add("active-filter");
+
 updateDisplayedCards();
