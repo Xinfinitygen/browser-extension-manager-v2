@@ -42,16 +42,21 @@
 
             <h1>Extensions</h1>
 
-            <input
-                name="Search Input" 
-                type="text"
-                class="search-input"
-                placeholder="Search extensions...">
+            <input name="Search Input" type="text" class="search-input" placeholder="Search extensions...">
 
             <ul class="nav-primary-list">
-                <li class="all-btn">All</li>
+
+                <li class="all-btn active-filter">All</li>
+
                 <li class="active-btn">Active</li>
+
                 <li class="inactive-btn">Inactive</li>
+
+                <li class="removed-btn">
+                    Removed
+                    <span class="removed-count">0</span>
+                </li>
+
             </ul>
 
         </nav>
@@ -69,450 +74,477 @@
              cards in a responsive layout.
         ============================ -->
 
-        <section class="hero-section">
 
-            <div class="hero-container">
+        <div class="hero-container">
 
-                <!-- ===========================
+            <!-- ===========================
                      Extension Card 1 : DevLens
                 ============================ -->
-                <div data-id="devlens" class="extension" data-status="inactive">
+            <div data-id="devlens" class="extension" data-status="inactive">
 
-                    <div class="extension-content">
+                <div class="extension-content">
 
-                        <img src="./Assets/images/logo-devlens.svg" alt="DevLens Logo">
+                    <img src="./Assets/images/logo-devlens.svg" alt="DevLens Logo">
 
-                        <div class="extension-text-group">
+                    <div class="extension-text-group">
 
-                            <h3>DevLens</h3>
+                        <h3>DevLens</h3>
 
-                            <p>
-                                Quickly inspect page layout and
-                                visualize element boundaries.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox">
-
-                            <span class="slider"></span>
-                        </label>
+                        <p>
+                            Quickly inspect page layout and
+                            visualize element boundaries.
+                        </p>
 
                     </div>
 
                 </div>
 
-                <!-- ===========================
-                     Extension Card 2 : StyleSpy
-                ============================ -->
-                <div data-id="stylespy" class="extension" data-status="active">
+                <div class="extension-buttons">
 
-                    <div class="extension-content">
+                    <button class="remove-btn" type="button">Remove</button>
 
-                        <img src="./Assets/images/logo-style-spy.svg" alt="DevLens Logo">
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox">
 
-                        <div class="extension-text-group">
-
-                            <h3>StyleSpy</h3>
-
-                            <p>
-                                Instantly analyze and copy CSS from
-                                any webpage element.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox" checked>
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
+                        <span class="slider"></span>
+                    </label>
 
                 </div>
-
-                <!-- ===========================
-                     Extension Card 3 : SpeedBoost
-                ============================ -->
-                <div data-id="speedboost" class="extension" data-status="inactive">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-speed-boost.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>SpeedBoost</h3>
-
-                            <p>
-                                Optimizes browser resource usage to
-                                accelerate page loading.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox">
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 4 : JSONWizard
-                ============================ -->
-                <div data-id="jsonwizard" class="extension" data-status="active">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-json-wizard.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>JSONWizard</h3>
-
-                            <p>
-                                Formats, validate, and prettifies
-                                JSON responses in-browser.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox" checked>
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 5 : TabMaster Pro
-                ============================ -->
-                <div data-id="tabmasterpro" class="extension" data-status="inactive">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-tab-master-pro.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>TabMaster Pro</h3>
-
-                            <p>
-                                Organizes browser tabs into groups
-                                and sessions.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox">
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 6 : ViewportBuddy
-                ============================ -->
-                <div data-id="viewportbuddy" class="extension" data-status="active">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-viewport-buddy.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>ViewportBuddy</h3>
-
-                            <p>
-                                Simulates various screen resolutions
-                                directly within the browser.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox" checked>
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 7 : Markup Notes
-                ============================ -->
-                <div data-id="markupnotes" class="extension" data-status="inactive">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-markup-notes.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>Markup Notes</h3>
-
-                            <p>
-                                Enables annotation and notes directly
-                                onto web pages for collaborative
-                                debugging.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox">
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 8 : GridGuides
-                ============================ -->
-                <div data-id="gridguides" class="extension" data-status="active">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-grid-guides.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>GridGuides</h3>
-
-                            <p>
-                                Overlay customizable grids and
-                                alignment guides on any webpage.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox" checked>
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 9 : Palette Picker
-                ============================ -->
-                <div data-id="palettepicker" class="extension" data-status="active">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-palette-picker.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>Palette Picker</h3>
-
-                            <p>
-                                Instantly extract color Palettes from
-                                any webpage.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox" checked>
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 10 : LinkChecker
-                ============================ -->
-                <div data-id="linkchecker" class="extension" data-status="inactive">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-link-checker.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>LinkChecker</h3>
-
-                            <p>
-                                Scans and highlights broken links on
-                                any webpage.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox">
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 11 : DOM Snapshot
-                ============================ -->
-                <div data-id="domsnapshot" class="extension" data-status="inactive">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-dom-snapshot.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>DOM Snapshot</h3>
-
-                            <p>
-                                Capture and export DOM structures
-                                quickly.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox">
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-                <!-- ===========================
-                     Extension Card 12 : ConsolePlus
-                ============================ -->
-                <div data-id="consoleplus" class="extension" data-status="active">
-
-                    <div class="extension-content">
-
-                        <img src="./Assets/images/logo-console-plus.svg" alt="DevLens Logo">
-
-                        <div class="extension-text-group">
-
-                            <h3>ConsolePlus</h3>
-
-                            <p>
-                                Enhanced developer console with
-                                advanced filtering and logging.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="extension-buttons">
-
-                        <button class="remove-btn" type="button">Remove</button>
-
-                        <label class="switch">
-                            <input class="switch-input" type="checkbox" checked>
-
-                            <span class="slider"></span>
-                        </label>
-
-                    </div>
-
-                </div>
-
 
             </div>
+
+            <!-- ===========================
+                     Extension Card 2 : StyleSpy
+                ============================ -->
+            <div data-id="stylespy" class="extension" data-status="active">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-style-spy.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>StyleSpy</h3>
+
+                        <p>
+                            Instantly analyze and copy CSS from
+                            any webpage element.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox" checked>
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 3 : SpeedBoost
+                ============================ -->
+            <div data-id="speedboost" class="extension" data-status="inactive">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-speed-boost.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>SpeedBoost</h3>
+
+                        <p>
+                            Optimizes browser resource usage to
+                            accelerate page loading.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox">
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 4 : JSONWizard
+                ============================ -->
+            <div data-id="jsonwizard" class="extension" data-status="active">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-json-wizard.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>JSONWizard</h3>
+
+                        <p>
+                            Formats, validate, and prettifies
+                            JSON responses in-browser.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox" checked>
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 5 : TabMaster Pro
+                ============================ -->
+            <div data-id="tabmasterpro" class="extension" data-status="inactive">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-tab-master-pro.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>TabMaster Pro</h3>
+
+                        <p>
+                            Organizes browser tabs into groups
+                            and sessions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox">
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 6 : ViewportBuddy
+                ============================ -->
+            <div data-id="viewportbuddy" class="extension" data-status="active">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-viewport-buddy.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>ViewportBuddy</h3>
+
+                        <p>
+                            Simulates various screen resolutions
+                            directly within the browser.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox" checked>
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 7 : Markup Notes
+                ============================ -->
+            <div data-id="markupnotes" class="extension" data-status="inactive">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-markup-notes.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>Markup Notes</h3>
+
+                        <p>
+                            Enables annotation and notes directly
+                            onto web pages for collaborative
+                            debugging.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox">
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 8 : GridGuides
+                ============================ -->
+            <div data-id="gridguides" class="extension" data-status="active">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-grid-guides.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>GridGuides</h3>
+
+                        <p>
+                            Overlay customizable grids and
+                            alignment guides on any webpage.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox" checked>
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 9 : Palette Picker
+                ============================ -->
+            <div data-id="palettepicker" class="extension" data-status="active">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-palette-picker.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>Palette Picker</h3>
+
+                        <p>
+                            Instantly extract color Palettes from
+                            any webpage.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox" checked>
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 10 : LinkChecker
+                ============================ -->
+            <div data-id="linkchecker" class="extension" data-status="inactive">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-link-checker.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>LinkChecker</h3>
+
+                        <p>
+                            Scans and highlights broken links on
+                            any webpage.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox">
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 11 : DOM Snapshot
+                ============================ -->
+            <div data-id="domsnapshot" class="extension" data-status="inactive">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-dom-snapshot.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>DOM Snapshot</h3>
+
+                        <p>
+                            Capture and export DOM structures
+                            quickly.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox">
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                     Extension Card 12 : ConsolePlus
+                ============================ -->
+            <div data-id="consoleplus" class="extension" data-status="active">
+
+                <div class="extension-content">
+
+                    <img src="./Assets/images/logo-console-plus.svg" alt="DevLens Logo">
+
+                    <div class="extension-text-group">
+
+                        <h3>ConsolePlus</h3>
+
+                        <p>
+                            Enhanced developer console with
+                            advanced filtering and logging.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="extension-buttons">
+
+                    <button class="remove-btn" type="button">Remove</button>
+
+                    <label class="switch">
+                        <input class="switch-input" type="checkbox" checked>
+
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+        </div>
 
         </section>
 
     </main>
+    <!-- ==========================================================
+     Removed Extensions Drawer
+=========================================================== -->
 
+    <div class="drawer-overlay"></div>
+
+    <aside class="removed-drawer">
+
+        <div class="drawer-header">
+
+            <h2>Removed Extensions</h2>
+
+            <button type="button" class="close-drawer" aria-label="Close Removed Extensions">
+                &times;
+            </button>
+
+        </div>
+
+        <p class="drawer-description">
+            Recently removed extensions can be restored at any time.
+        </p>
+
+        <div class="removed-container">
+
+            <!-- Removed cards will be injected here -->
+
+        </div>
+
+    </aside>
     <!-- Main JavaScript -->
     <script src="./script.js"></script>
 </body>
